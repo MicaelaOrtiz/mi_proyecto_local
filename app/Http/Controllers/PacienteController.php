@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Paciente;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class PacienteController extends Controller
 {
-    // Listar pacientes
     public function index()
     {
         $pacientes = Paciente::all();
@@ -18,19 +17,17 @@ class PacienteController extends Controller
         ]);
     }
 
-    // Formulario crear
     public function create()
     {
         return Inertia::render('Pacientes/Create');
     }
 
-    // Guardar paciente
     public function store(Request $request)
     {
         $request->validate([
             'nombre' => 'required',
             'apellido' => 'required',
-            'telefono' => 'required',
+            'telefono' => 'required'
         ]);
 
         Paciente::create($request->all());
@@ -38,35 +35,19 @@ class PacienteController extends Controller
         return redirect()->route('pacientes.index');
     }
 
-    // Mostrar detalle 
-    public function show($id)
+    public function edit(Paciente $paciente)
     {
-        $paciente = Paciente::findOrFail($id);
-
-        return Inertia::render('Pacientes/Show', [
-            'paciente' => $paciente
-        ]);
-    }
-
-    // Formulario editar
-    public function edit($id)
-    {
-        $paciente = Paciente::findOrFail($id);
-
         return Inertia::render('Pacientes/Edit', [
             'paciente' => $paciente
         ]);
     }
 
-    // Actualizar
-    public function update(Request $request, $id)
+    public function update(Request $request, Paciente $paciente)
     {
-        $paciente = Paciente::findOrFail($id);
-
         $request->validate([
             'nombre' => 'required',
             'apellido' => 'required',
-            'telefono' => 'required',
+            'telefono' => 'required'
         ]);
 
         $paciente->update($request->all());
@@ -74,10 +55,8 @@ class PacienteController extends Controller
         return redirect()->route('pacientes.index');
     }
 
-    // Eliminar
-    public function destroy($id)
+    public function destroy(Paciente $paciente)
     {
-        $paciente = Paciente::findOrFail($id);
         $paciente->delete();
 
         return redirect()->route('pacientes.index');

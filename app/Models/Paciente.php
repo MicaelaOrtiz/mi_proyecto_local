@@ -3,10 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Turno;
 
 class Paciente extends Model
 {
-    // Campos que se pueden asignar
     protected $fillable = [
         'nombre',
         'apellido',
